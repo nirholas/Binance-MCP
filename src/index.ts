@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import type { Server } from "node:http"
+
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 import { startSSEServer } from "./server/sse.js"
@@ -23,6 +25,8 @@ Options:
 
 Environment Variables:
   PORT                Server port for SSE mode (default: 3002)
+  HOST                Interface for SSE mode (default: 127.0.0.1)
+  ALLOWED_ORIGINS     Comma-separated browser origins allowed CORS access in SSE mode (default: none)
   BINANCE_API_KEY     Binance API key
   BINANCE_API_SECRET  Binance API secret
   LOG_LEVEL           Logging level (DEBUG, INFO, WARN, ERROR)
@@ -42,7 +46,7 @@ async function main() {
     process.exit(0)
   }
 
-  let server: McpServer | undefined
+  let server: McpServer | Server | undefined
 
   if (sseMode) {
     Logger.info("Starting in SSE mode")
@@ -58,8 +62,12 @@ async function main() {
   }
 
   const handleShutdown = async () => {
-    if ("close" in server && typeof server.close === "function") {
-      await server.close()
+    if (server) {
+      const running = server
+      await new Promise<void>((resolve) => {
+        if ("connect" in running) running.close().then(() => resolve(), () => resolve())
+        else running.close(() => resolve())
+      })
     }
     process.exit(0)
   }

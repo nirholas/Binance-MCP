@@ -149,6 +149,8 @@ npm run start
 npm run start:sse
 ```
 
+The SSE server listens on `127.0.0.1:3002` and answers only requests addressed to a loopback name. Set `PORT` and `HOST` to change where it listens, and `ALLOWED_ORIGINS` (comma separated) to give named browser origins CORS access; with no list, cross-origin browser pages get no access.
+
 #### Development Mode (Hot Reload)
 
 ```bash
@@ -199,7 +201,7 @@ Add to your Cursor MCP settings:
 ### ChatGPT (via SSE)
 
 1. Start the SSE server: `npm run start:sse`
-2. Connect to `http://localhost:3000/sse`
+2. Connect to `http://localhost:3002/sse`
 
 ---
 

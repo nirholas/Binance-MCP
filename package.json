@@ -11,7 +11,8 @@
     "dev:sse": "tsx watch src/index.ts --sse",
     "build": "tsc",
     "init": "tsx src/init.ts",
-    "test": "npx @modelcontextprotocol/inspector tsx src/index.ts"
+    "test": "npx @modelcontextprotocol/inspector tsx src/index.ts",
+    "test:unit": "tsx --test test/*.test.ts"
   },
   "bin": {
     "binance-mcp": "./build/index.js"

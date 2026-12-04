@@ -1,7 +1,7 @@
 // Drives the SSE transport with the real MCP SDK client, the way Cursor or any
 // other SSE capable client connects after `npm run start:sse`.
 import assert from "node:assert/strict"
-import type { Server } from "node:http"
+import { request, type Server } from "node:http"
 import type { AddressInfo } from "node:net"
 import { after, before, test } from "node:test"
 
@@ -96,4 +96,18 @@ test("the SSE server listens on loopback port 3002 unless told otherwise", () =>
     }),
     { host: "0.0.0.0", port: 8080, allowedOrigins: ["https://app.example", "https://other.example"] }
   )
+})
+
+test("a request addressed to another hostname is refused while bound to loopback", async () => {
+  // A DNS-rebinding page reaches the loopback server under a hostname it controls.
+  const { port } = httpServer.address() as AddressInfo
+  const status = await new Promise<number | undefined>((resolve, reject) => {
+    const req = request({ host: "127.0.0.1", port, path: "/health", headers: { Host: "rebind.example" } }, (res) => {
+      res.resume()
+      resolve(res.statusCode)
+    })
+    req.on("error", reject)
+    req.end()
+  })
+  assert.equal(status, 403)
 })
