@@ -21,20 +21,22 @@ function formatMessage(level: LogLevel, message: string, ...args: unknown[]): st
   return `[${timestamp}] [${level}] ${message}${formattedArgs}`
 }
 
+// Every level writes to stderr. In stdio mode stdout is the JSON-RPC channel,
+// so a log line there corrupts the stream the MCP client is parsing.
 const Logger = {
   debug: (message: string, ...args: unknown[]) => {
     if (shouldLog("DEBUG")) {
-      console.debug(formatMessage("DEBUG", message, ...args))
+      console.error(formatMessage("DEBUG", message, ...args))
     }
   },
   info: (message: string, ...args: unknown[]) => {
     if (shouldLog("INFO")) {
-      console.info(formatMessage("INFO", message, ...args))
+      console.error(formatMessage("INFO", message, ...args))
     }
   },
   warn: (message: string, ...args: unknown[]) => {
     if (shouldLog("WARN")) {
-      console.warn(formatMessage("WARN", message, ...args))
+      console.error(formatMessage("WARN", message, ...args))
     }
   },
   error: (message: string, ...args: unknown[]) => {
