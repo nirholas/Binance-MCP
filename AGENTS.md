@@ -1,22 +1,30 @@
-# Binance-MCP Development Guidelines
+# Binance MCP Server: agent guide
 
-> A Model Context Protocol (MCP) server for Binance.com API. Offers standardized access to spot trading, wallets, staking, simple earn, convert, mining, algo trading, VIP loans, NFTs, pay, copy trading, dual investments, C2C/P2P, fiat ops, and rebates. Built in TypeScript/Node.js. Manages auth, requests, and errors for AI agents/devs.
+Binance MCP Server is an unofficial Model Context Protocol server (TypeScript, Node.js 22.20+ or 24.5+) that exposes 195 Binance.com API tools. npm package: `@nirholas/binance-mcp-server`, bin `binance-mcp`.
 
-## Project Overview
+## Commands
 
-Binance-MCP is built with TypeScript. See the README for full documentation.
+```bash
+npm install          # dependencies
+npm run build        # tsc into build/ (must pass with no errors)
+npm run test:unit    # tsx --test test/*.test.ts
+npm run dev          # tsx watch src/index.ts (stdio)
+npm run start        # node build/index.js (stdio)
+npm run start:sse    # node build/index.js --sse (127.0.0.1:3002, endpoint /sse)
+npm run test         # MCP Inspector against src/index.ts
+npm run docs:tools   # regenerate docs/TOOLS_REFERENCE.md from the registered tools
+```
 
-### Terminal Management
+## Layout
 
-- **Always use background terminals** (`isBackground: true`) for every command so a terminal ID is returned
-- **Always kill the terminal** after the command completes, whether it succeeds or fails — never leave terminals open
-- Do not reuse foreground shell sessions — stale sessions block future terminal operations in Codespaces
-- In GitHub Codespaces, agent-spawned terminals may be hidden — they still work. Do not assume a terminal is broken if you cannot see it
-- If a terminal appears unresponsive, kill it and create a new one rather than retrying in the same terminal
+- `src/index.ts` entry point. `src/server/` has the stdio and SSE transports. `src/binance.ts` registers every module; only modules imported there are live.
+- `src/modules/<name>/` module registration. `src/tools/binance-<name>/` tool implementations. `src/config/binanceClient.ts` builds the SDK clients and reads `BINANCE_API_KEY` and `BINANCE_API_SECRET`.
+- Tool trees not imported in `src/binance.ts` (futures, margin, options, Auto-Invest, Crypto Loans, the Binance.US sets) are unregistered. See `REMOVED_TOOLS.md`.
+- `docs/` is the documentation site, deployed as static files to Cloudflare Pages (`docs/DEPLOYMENT.md`). `plugins/binance-mcp/` is the Claude Code plugin. `demo/` is a separate Cloudflare Workers demo with its own `package.json`. `archive/` holds retired documentation.
 
-## Contributing
+## Rules
 
-- Follow the existing code style
-- Test changes before submitting PRs
-- Update documentation when adding features
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines
+- stdout is the JSON-RPC channel in stdio mode. Log to stderr only (`src/utils/logger.ts`).
+- Order, transfer and withdrawal tools act on the real account behind the API key. Never call them from tests, and never commit keys.
+- When you add or remove a tool, update the counts in `README.md`, `package.json`, `server.json`, `llms.txt`, `llms-full.txt`, `docs/` and run `npm run docs:tools`. `test/consistency.test.ts` fails when a stated count differs from what the server registers.
+- The `LICENSE` file is all rights reserved. Do not describe the project as open source or MIT licensed.

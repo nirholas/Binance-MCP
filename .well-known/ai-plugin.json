@@ -1,9 +1,9 @@
 {
     "schema_version": "v1",
-    "name_for_human": "Binance-MCP",
+    "name_for_human": "Binance MCP Server",
     "name_for_model": "binance_mcp",
-    "description_for_human": "A Model Context Protocol (MCP) server for Binance.com API. Offers standardized access to spot trading, wallets, staking, simple earn, convert, mining, algo trading, VIP loans, NFTs, pay, copy trading, dual investments, C2C/P2P, fiat ops, and rebates. Built in TypeScript/Node.js. Manages auth, requests, and errors for AI agents/devs.",
-    "description_for_model": "A Model Context Protocol (MCP) server for Binance.com API. Offers standardized access to spot trading, wallets, staking, simple earn, convert, mining, algo trading, VIP loans, NFTs, pay, copy trading, dual investments, C2C/P2P, fiat ops, and rebates. Built in TypeScript/Node.js. Manages auth, requests, and errors for AI agents/devs.",
+    "description_for_human": "Unofficial Model Context Protocol server for the Binance.com API: 195 tools for spot trading, market data, wallet, staking, Simple Earn, sub-accounts and more. Install with npx -y @nirholas/binance-mcp-server.",
+    "description_for_model": "Unofficial Model Context Protocol server for the Binance.com API: 195 tools for spot trading, market data, wallet, staking, Simple Earn, sub-accounts and more. Install with npx -y @nirholas/binance-mcp-server.",
     "auth": {
         "type": "none"
     },

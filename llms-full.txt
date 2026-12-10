@@ -1,18 +1,96 @@
-# Binance-MCP
+# Binance MCP Server
 
-> A Model Context Protocol (MCP) server for Binance.com API. Offers standardized access to spot trading, wallets, staking, simple earn, convert, mining, algo trading, VIP loans, NFTs, pay, copy trading, dual investments, C2C/P2P, fiat ops, and rebates. Built in TypeScript/Node.js. Manages auth, requests, and errors for AI agents/devs.
+> Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot trading, market data, wallet, staking, Simple Earn, sub-accounts, portfolio margin, mining, NFT, Pay and more. TypeScript, Node.js 22.20+ or 24.5+, stdio and SSE transports. npm package: @nirholas/binance-mcp-server. Not affiliated with Binance.
 
 ## Overview
 
-Binance-MCP is an open-source project by nirholas. A Model Context Protocol (MCP) server for Binance.com API. Offers standardized access to spot trading, wallets, staking, simple earn, convert, mining, algo trading, VIP loans, NFTs, pay, copy trading, dual investments, C2C/P2P, fiat ops, and rebates. Built in TypeScript/Node.js. Manages auth, requests, and errors for AI agents/devs.
+- Repository: https://github.com/nirholas/Binance-MCP
+- Documentation site: https://binance-mcp.modelcontextprotocol.name/
+- npm package: @nirholas/binance-mcp-server (bin: binance-mcp), current version 1.0.5
+- Language: TypeScript. Node.js 22.20 or newer, or 24.5 or newer.
+- Author: nirholas (https://github.com/nirholas)
+- License: all rights reserved (see the LICENSE file in the repository). No use, copying or distribution rights are granted without the copyright owner's written permission.
+- Status: unofficial community project, not affiliated with or endorsed by Binance.
 
-## Repository
+## Install and run
 
-- URL: https://github.com/nirholas/Binance-MCP
-- Language: TypeScript
-- License: MIT
-- Author: nirholas
+```bash
+BINANCE_API_KEY=your_api_key BINANCE_API_SECRET=your_api_secret npx -y @nirholas/binance-mcp-server
+```
 
-## Contributing
+The server speaks MCP over stdio by default. `--sse` serves the SSE transport on 127.0.0.1:3002 (PORT, HOST and ALLOWED_ORIGINS change that), endpoint `/sse`.
 
-Contributions are welcome. See CONTRIBUTING.md for guidelines.
+Environment variables: BINANCE_API_KEY, BINANCE_API_SECRET, LOG_LEVEL (DEBUG, INFO, WARN, ERROR), PORT, HOST, ALLOWED_ORIGINS.
+
+## Client configuration
+
+Claude Desktop (`claude_desktop_config.json`) and Cursor (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "binance": {
+      "command": "npx",
+      "args": ["-y", "@nirholas/binance-mcp-server"],
+      "env": {
+        "BINANCE_API_KEY": "your_api_key",
+        "BINANCE_API_SECRET": "your_api_secret"
+      }
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add binance -e BINANCE_API_KEY=your_api_key -e BINANCE_API_SECRET=your_api_secret -- npx -y @nirholas/binance-mcp-server
+```
+
+## Tool coverage
+
+195 tools across 18 Binance API modules, counted from the modules the server registers. The full list with parameters is in https://binance-mcp.modelcontextprotocol.name/TOOLS_REFERENCE.md.
+
+| Module | Tools | Covers |
+|--------|------:|--------|
+| Wallet | 40 | Deposits, withdrawals, transfers, asset management |
+| Spot | 29 | Market data, trading, order management |
+| Staking | 22 | ETH, SOL and other staking products |
+| Sub-Account | 21 | Sub-account creation and management |
+| Portfolio Margin | 14 | Unified margin account management |
+| Mining | 13 | Mining pool statistics and earnings |
+| Algo Trading | 11 | TWAP and volume-participation orders |
+| Convert | 9 | Instant asset conversion |
+| VIP Loan | 9 | Institutional lending |
+| Gift Card | 7 | Gift card creation and redemption |
+| Dual Investment | 5 | Structured yield products |
+| Simple Earn | 4 | Flexible and locked savings products |
+| NFT | 4 | NFT deposits, withdrawals and transactions |
+| Copy Trading | 2 | Lead trader status and symbols |
+| Fiat | 2 | Fiat deposit and withdrawal history |
+| C2C/P2P | 1 | Peer-to-peer trade history |
+| Pay | 1 | Binance Pay transaction history |
+| Rebate | 1 | Referral rebate history |
+
+Not available: USD-M and COIN-M futures, cross and isolated margin, options, Auto-Invest and Crypto Loans. Their tool files are in the source but are not registered, because the matching Binance SDK packages do not exist or no longer match the API.
+
+## FAQ
+
+Q: Is this an official Binance product?
+A: No. It is an independent community project that calls Binance's public API with your own API key.
+
+Q: Do I need an API key?
+A: For anything tied to your account (balances, orders, transfers, staking) yes. Public market-data tools such as ticker prices and order books are sent without a key.
+
+Q: Why "Service unavailable from a restricted location"?
+A: Binance.com refuses API requests from regions its terms exclude, including the United States. The server passes Binance's reply through unchanged.
+
+Q: Is my API key safe?
+A: The key stays in your local environment and is only used to sign requests sent to Binance. Use a key with IP restrictions and no withdrawal permission unless you need it.
+
+Q: Can it run as a remote server?
+A: `npm run start:sse` serves SSE on 127.0.0.1:3002. The SSE endpoint has no authentication, so keep it on loopback unless something in front of it authenticates callers.
+
+## Safety
+
+Order, transfer, withdrawal, staking and loan tools act on the real account behind the API key. The server always calls https://api.binance.com and has no testnet switch. Approve each call yourself. See https://binance-mcp.modelcontextprotocol.name/SECURITY.md.
