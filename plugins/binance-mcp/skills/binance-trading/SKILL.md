@@ -9,11 +9,11 @@ The plugin starts `npx -y @nirholas/binance-mcp-server` (bin `binance-mcp`, stdi
 
 ## Credentials
 
-The server reads `BINANCE_API_KEY` and `BINANCE_API_SECRET` (and `BINANCE_US_API_KEY` / `BINANCE_US_API_SECRET` for the US client). The plugin forwards `BINANCE_API_KEY`. The secret is not listed in the plugin config: tell the user to export it in their own shell before starting Claude Code:
+The server reads `BINANCE_API_KEY` and `BINANCE_API_SECRET` (and `BINANCE_US_API_KEY` / `BINANCE_US_API_SECRET` for the US client). The plugin forwards both from the shell Claude Code was started in, so tell the user to export them before starting Claude Code and never to paste the secret into chat or a file:
 
 ```bash
 export BINANCE_API_KEY=...      # create a key in Binance API Management
-export BINANCE_API_SECRET=...   # never paste this into chat or a file
+export BINANCE_API_SECRET=...
 ```
 
 Advise a key with trading enabled only if the user wants orders, and never withdrawal rights. Without keys the signed tools fail with a Binance auth error; report it and ask the user to set keys.
