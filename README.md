@@ -6,7 +6,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue)](https://www.typescriptlang.org/)
 [![MCP](https://img.shields.io/badge/MCP-1.11.0-purple)](https://modelcontextprotocol.io/)
 
-**Binance MCP Server is an unofficial, open-source Model Context Protocol server that gives Claude, Cursor, ChatGPT and other AI agents 195 tools for the Binance.com API: spot trading, market data, wallet, staking, Simple Earn, sub-accounts, portfolio margin, mining, NFT, Pay and more.**
+**Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor, ChatGPT and other AI agents 195 tools for the Binance.com API: spot trading, market data, wallet, staking, Simple Earn, sub-accounts, portfolio margin, mining, NFT, Pay and more.**
 
 `npx -y @nirholas/binance-mcp-server`
 
@@ -189,20 +189,33 @@ Add to your `claude_desktop_config.json`:
 
 ### Cursor
 
-Add to your Cursor MCP settings:
+Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 
 ```json
 {
-  "binance": {
-    "command": "npx",
-    "args": ["-y", "@nirholas/binance-mcp-server"],
-    "env": {
-      "BINANCE_API_KEY": "your_api_key",
-      "BINANCE_API_SECRET": "your_api_secret"
+  "mcpServers": {
+    "binance": {
+      "command": "npx",
+      "args": ["-y", "@nirholas/binance-mcp-server"],
+      "env": {
+        "BINANCE_API_KEY": "your_api_key",
+        "BINANCE_API_SECRET": "your_api_secret"
+      }
     }
   }
 }
 ```
+
+### Claude Code
+
+```bash
+claude mcp add binance \
+  -e BINANCE_API_KEY=your_api_key \
+  -e BINANCE_API_SECRET=your_api_secret \
+  -- npx -y @nirholas/binance-mcp-server
+```
+
+Or install the plugin from this repository, which also adds a trading-safety skill: `/plugin marketplace add nirholas/Binance-MCP`, then `/plugin install binance-mcp@binance-mcp`. Export `BINANCE_API_KEY` and `BINANCE_API_SECRET` in your shell before starting Claude Code.
 
 ### ChatGPT (via SSE)
 
@@ -304,7 +317,7 @@ Binance-MCP/
 │       └── logger.ts
 ├── docs/
 │   ├── QUICK_START.md           # Getting started guide
-│   └── TOOLS_REFERENCE.md       # Complete tool documentation
+│   └── TOOLS_REFERENCE.md       # Every registered tool (npm run docs:tools)
 ├── build/                       # Compiled JavaScript
 ├── package.json
 ├── tsconfig.json
@@ -346,8 +359,10 @@ npm run test
 
 | Resource | Description |
 |----------|-------------|
+| [Documentation site](https://binance-mcp.modelcontextprotocol.name) | Hosted docs |
 | [Quick Start Guide](./docs/QUICK_START.md) | Get running in 5 minutes |
-| [Tools Reference](./docs/TOOLS_REFERENCE.md) | Tool reference |
+| [Tools Reference](./docs/TOOLS_REFERENCE.md) | All 195 tools with parameters, generated from the source |
+| [Security guide](./docs/SECURITY.md) | API key permissions and safe use |
 | [Binance API Docs](https://developers.binance.com/docs/) | Official Binance documentation |
 | [MCP Specification](https://modelcontextprotocol.io/) | Model Context Protocol spec |
 
@@ -356,13 +371,13 @@ npm run test
 ## ❓ FAQ
 
 ### What is Binance MCP Server?
-An open-source [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes the Binance.com REST API as 195 tools an AI assistant can call: spot orders and market data, wallet transfers, staking, Simple Earn, sub-accounts, portfolio margin, algo orders, mining, NFT, Pay and more.
+An unofficial [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes the Binance.com REST API as 195 tools an AI assistant can call: spot orders and market data, wallet transfers, staking, Simple Earn, sub-accounts, portfolio margin, algo orders, mining, NFT, Pay and more.
 
 ### Is this an official Binance product?
 No. It is an independent community project, not affiliated with or endorsed by Binance. It calls Binance's public API with your own API key.
 
 ### How do I add it to Claude Desktop or Cursor?
-Add an `mcpServers` entry that runs `npx -y @nirholas/binance-mcp-server` with `BINANCE_API_KEY` and `BINANCE_API_SECRET` in `env` (see [Client Configuration](#%EF%B8%8F-client-configuration)). It is also listed on the official MCP Registry as `io.github.nirholas/binance-mcp`.
+Add an `mcpServers` entry that runs `npx -y @nirholas/binance-mcp-server` with `BINANCE_API_KEY` and `BINANCE_API_SECRET` in `env` (see [Client Configuration](#%EF%B8%8F-client-configuration)).
 
 ### Do I need an API key?
 For anything tied to your account (balances, orders, transfers, staking) yes: signed requests fail without `BINANCE_API_SECRET`. Public market-data tools such as ticker prices and order books are sent without a key.
@@ -406,7 +421,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright 2026 nirholas. All rights reserved. The [LICENSE](LICENSE) file grants no use, copying or distribution rights without the copyright owner's written permission. Contact the owner through [GitHub](https://github.com/nirholas) to ask for a license.
 
 ---
 
@@ -429,7 +444,7 @@ https://modelcontextprotocol.name/mcp/binance-mcp
 
 ### Connect from any MCP Client
 
-Add to your MCP client configuration (Claude Desktop, Cursor, SperaxOS, etc.):
+Add to your MCP client configuration (Claude Desktop, Cursor, etc.):
 
 ```json
 {
@@ -486,7 +501,6 @@ curl -X POST https://modelcontextprotocol.name/mcp/binance-mcp \
 
 ### Also Available On
 
-- **[SperaxOS](https://speraxos.vercel.app)** — Browse and install from the [MCP marketplace](https://speraxos.vercel.app/community/mcp)
 - **All 27 MCP servers** — See the full catalog at [modelcontextprotocol.name](https://modelcontextprotocol.name)
 
 > Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name) — the open MCP HTTP gateway
