@@ -1,46 +1,32 @@
-# Binance MCP Quick Start Guide
+# Binance MCP quick start
 
-Get started with the Binance MCP Server in minutes.
+Binance MCP Server is an unofficial Model Context Protocol server that gives AI agents 195 tools for the Binance.com API. This page gets it running in a few minutes.
 
----
+## Requirements
 
-## 🚀 Installation
+- Node.js 22.20 or newer, or 24.5 or newer (the `engines` range in `package.json`).
+- A Binance.com API key and secret for anything tied to your account. Public market-data tools need none.
+- An MCP client such as Claude Desktop, Cursor or Claude Code.
+- A location Binance.com serves. Binance refuses API requests from regions its terms exclude, including the United States, and the server passes that reply through unchanged.
+
+## Run it from npm
 
 ```bash
-# Clone the repository
-git clone https://github.com/nirholas/Binance-MCP.git
-cd Binance-MCP
-
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
+BINANCE_API_KEY=your_api_key BINANCE_API_SECRET=your_api_secret npx -y @nirholas/binance-mcp-server
 ```
 
----
+The server speaks MCP over stdio by default. `npx -y @nirholas/binance-mcp-server --help` lists the options.
 
-## 🔑 Configuration
+## Add it to a client
 
-### Option 1: Environment Variables
-
-Create a `.env` file:
-
-```env
-BINANCE_API_KEY=your_api_key_here
-BINANCE_API_SECRET=your_api_secret_here
-```
-
-### Option 2: Claude Desktop Config
-
-Add directly to your Claude Desktop configuration:
+Claude Desktop (`claude_desktop_config.json`) and Cursor (`~/.cursor/mcp.json`) use the same entry:
 
 ```json
 {
   "mcpServers": {
     "binance": {
       "command": "npx",
-      "args": ["ts-node", "/path/to/Binance-MCP/src/index.ts"],
+      "args": ["-y", "@nirholas/binance-mcp-server"],
       "env": {
         "BINANCE_API_KEY": "your_api_key",
         "BINANCE_API_SECRET": "your_api_secret"
@@ -50,231 +36,55 @@ Add directly to your Claude Desktop configuration:
 }
 ```
 
----
-
-## ▶️ Running the Server
-
-### For Claude Desktop / Cursor (STDIO)
+Claude Code:
 
 ```bash
+claude mcp add binance \
+  -e BINANCE_API_KEY=your_api_key \
+  -e BINANCE_API_SECRET=your_api_secret \
+  -- npx -y @nirholas/binance-mcp-server
+```
+
+## Build from source
+
+```bash
+git clone https://github.com/nirholas/Binance-MCP.git
+cd Binance-MCP
+npm install
+npm run build
 npm run start
 ```
 
-### For ChatGPT / Web Apps (SSE)
+Create a `.env` file in the project root with `BINANCE_API_KEY` and `BINANCE_API_SECRET`, or run `npm run init` for the setup wizard. Use `npm run start:sse` for the SSE transport, which listens on `127.0.0.1:3002` (`PORT`, `HOST` and `ALLOWED_ORIGINS` change that) and serves `http://localhost:3002/sse`.
 
-```bash
-npm run start:sse
-```
+## Things to ask
 
----
+Each prompt is answered by calling the tools named beside it. See the [tools reference](./TOOLS_REFERENCE.md) for every tool and its parameters.
 
-## 💬 Example Conversations
+| Ask | Tool |
+|-----|------|
+| "What is the BTCUSDT price?" | `BinanceTickerPrice` |
+| "Show the BTCUSDT order book, 20 levels" | `BinanceDepth` |
+| "Get 4-hour candles for SOLUSDT" | `BinanceKlines` |
+| "Show my account balances" | `BinanceGetAccount` |
+| "Show my recent BTCUSDT trades" | `BinanceMyTrades` |
+| "Buy 0.01 BTC at market" | `BinanceNewOrder` |
+| "Cancel all my open BTCUSDT orders" | `BinanceDeleteOpenOrders` |
+| "Which Simple Earn flexible products pay on USDT?" | `BinanceSimpleEarnFlexibleProductList` |
+| "Subscribe 500 USDT to flexible savings" | `BinanceSubscribeFlexibleProduct` |
+| "Stake 1 ETH" | `BinanceSubscribeEthStaking` |
+| "Get my BTC deposit address" | `BinanceWalletDepositAddress` |
+| "Convert my dust to BNB" | `BinanceWalletDustTransfer` |
 
-### Getting Market Data
+Order and transfer tools act on the real account behind your key. Read the [security guide](./SECURITY.md) before enabling trading permissions.
 
-```
-You: "What's the current Bitcoin price?"
-AI: Uses BinanceTickerPrice → "Bitcoin is currently trading at $67,432.50"
+## Not available yet
 
-You: "Show me the ETH/USDT order book"
-AI: Uses BinanceOrderBook → Shows top bids and asks
+USD-M and COIN-M futures, cross and isolated margin, options, Auto-Invest and Crypto Loans are not registered, because the Binance SDK packages their code was written against do not exist or no longer match the API. See [REMOVED_TOOLS.md](https://github.com/nirholas/Binance-MCP/blob/main/REMOVED_TOOLS.md).
 
-You: "Get 4-hour candles for SOLUSDT"
-AI: Uses BinanceKlines → Returns candlestick data
-```
+## Troubleshooting
 
-### Account Management
-
-```
-You: "Show my account balances"
-AI: Uses BinanceAccountInfo → Lists all your assets
-
-You: "What's my total portfolio value?"
-AI: Queries balances and prices → Calculates total value
-
-You: "Show my recent trades"
-AI: Uses BinanceMyTrades → Lists your trade history
-```
-
-### Trading
-
-```
-You: "Buy 0.01 BTC at market price"
-AI: Uses BinanceSpotNewOrder → Places market buy order
-
-You: "Place a limit buy for 0.5 ETH at $2,000"
-AI: Uses BinanceSpotNewOrder → Places limit order
-
-You: "Cancel all my open orders"
-AI: Uses BinanceSpotCancelAllOrders → Cancels pending orders
-```
-
-### Futures Trading
-
-```
-You: "Show my futures positions"
-AI: Uses BinanceFuturesPositionRisk → Shows open positions
-
-You: "Open a 10x long on BTC with 0.01 BTC"
-AI: Sets leverage, places order → Opens leveraged position
-
-You: "What's the funding rate for ETHUSDT?"
-AI: Uses BinanceFuturesFundingRate → Shows current rate
-```
-
-### Staking & Earn
-
-```
-You: "Stake 1 ETH"
-AI: Uses BinanceStakeEth → Stakes your ETH
-
-You: "Show my Simple Earn products"
-AI: Uses BinanceFlexiblePosition → Shows earn positions
-
-You: "Subscribe 500 USDT to flexible savings"
-AI: Uses BinanceSubscribeFlexible → Subscribes to product
-```
-
-### Wallet Operations
-
-```
-You: "Get my BTC deposit address"
-AI: Uses BinanceDepositAddress → Returns deposit address
-
-You: "Transfer 100 USDT to futures"
-AI: Uses BinanceUniversalTransfer → Transfers funds
-
-You: "Convert my dust to BNB"
-AI: Uses BinanceDustTransfer → Converts small balances
-```
-
----
-
-## 📋 Common Prompts by Category
-
-### 📊 Market Data
-- "What's the price of [COIN]?"
-- "Show me the [SYMBOL] order book"
-- "Get [TIMEFRAME] candles for [SYMBOL]"
-- "What's the 24h volume for [SYMBOL]?"
-- "Show trending pairs by volume"
-
-### 💰 Account
-- "Show my balances"
-- "What's my trading fee rate?"
-- "Show my trade history for [SYMBOL]"
-- "Check my API permissions"
-
-### 🔄 Spot Trading
-- "Buy [AMOUNT] [COIN] at market"
-- "Sell [AMOUNT] [COIN] at [PRICE]"
-- "Show my open orders"
-- "Cancel order [ID]"
-- "Cancel all [SYMBOL] orders"
-
-### 📈 Margin Trading
-- "Show my margin account"
-- "Borrow [AMOUNT] [COIN] on margin"
-- "Repay my [COIN] margin loan"
-- "What's my margin level?"
-- "How much can I borrow?"
-
-### ⚡ Futures Trading
-- "Show my futures positions"
-- "Set [SYMBOL] leverage to [X]x"
-- "Long [AMOUNT] [SYMBOL] with [X]x leverage"
-- "Short [AMOUNT] [SYMBOL]"
-- "Close my [SYMBOL] position"
-- "What's the funding rate?"
-
-### 🎯 Options
-- "Show available [COIN] options"
-- "Buy a [COIN] call option"
-- "Show my options positions"
-
-### 🏦 Staking
-- "Stake [AMOUNT] ETH"
-- "Show my staking rewards"
-- "Unstake [AMOUNT] SOL"
-
-### 💎 Simple Earn
-- "What earn products are available?"
-- "Subscribe to [COIN] flexible savings"
-- "Show my earn positions"
-- "Redeem from [PRODUCT]"
-
-### 🔄 Auto-Invest
-- "Create a daily BTC DCA plan"
-- "Show my auto-invest plans"
-- "Pause my [COIN] auto-invest"
-
-### 💱 Convert
-- "Convert [AMOUNT] [FROM] to [TO]"
-- "Get a quote for conversion"
-- "Show conversion history"
-
-### 💼 Wallet
-- "Get my [COIN] deposit address"
-- "Show deposit history"
-- "Withdraw [AMOUNT] [COIN] to [ADDRESS]"
-- "Transfer to futures/margin/earn"
-
----
-
-## ⚠️ Important Notes
-
-### API Key Permissions
-
-Make sure your API key has the appropriate permissions:
-- **Read** - For market data and account info
-- **Spot Trading** - For spot orders
-- **Margin Trading** - For margin operations
-- **Futures** - For futures trading
-- **Withdrawals** - For withdrawing funds (use carefully!)
-
-### Rate Limits
-
-Binance has rate limits. The MCP server handles most cases, but avoid:
-- Rapid consecutive requests
-- Querying all symbols repeatedly
-- Placing many orders in quick succession
-
-### Testnet
-
-For testing, you can use Binance Testnet:
-```env
-BINANCE_API_KEY=your_testnet_key
-BINANCE_API_SECRET=your_testnet_secret
-BINANCE_TESTNET=true
-```
-
----
-
-## 🔗 More Resources
-
-- [Full Tools Reference](./TOOLS_REFERENCE.md) - Complete list of all 478+ tools
-- [Binance API Docs](https://developers.binance.com/docs/binance-spot-api-docs)
-- [MCP Protocol Docs](https://modelcontextprotocol.io)
-
----
-
-## 🆘 Troubleshooting
-
-### "Invalid API Key"
-- Check your API key is correct
-- Ensure API key has required permissions
-- Verify you're using the correct environment (mainnet vs testnet)
-
-### "Insufficient Balance"
-- Check your available balance with "Show my balances"
-- Ensure funds are in the correct wallet (spot vs futures vs margin)
-
-### "Order Failed"
-- Verify the symbol exists and is tradeable
-- Check minimum order size requirements
-- Ensure price is within valid range for limit orders
-
-### "Rate Limit Exceeded"
-- Wait a moment before retrying
-- Reduce request frequency
-- Use batch operations where available
+- **"Service unavailable from a restricted location":** Binance.com blocks your IP region. Run the server from a supported location.
+- **Invalid API key or signature errors:** check that both `BINANCE_API_KEY` and `BINANCE_API_SECRET` reach the server process, and that the key's IP restriction includes your machine.
+- **Insufficient balance:** move funds to the right wallet first. `BinanceWalletUserUniversalTransfer` moves funds between wallets.
+- **Rate limit exceeded:** wait and retry with fewer calls. Binance enforces the limits.

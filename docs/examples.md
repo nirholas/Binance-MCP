@@ -1,63 +1,37 @@
-# Binance-MCP examples
+# Binance MCP examples
 
-MCP server for Binance exchange - spot trading, staking, wallet, NFT, pay, mining, and more
+Prompts you can give an MCP client that has Binance MCP Server connected, and the tools the model calls. See the [quick start](./QUICK_START.md) to connect a client.
 
-## Example 1
-
-```bash
-# Clone the repository
-git clone https://github.com/nirholas/Binance-MCP.git
-cd Binance-MCP
-
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
-```
-
-## Example 2
-
-```bash
-npm run init
-```
-
-## Example 3
-
-```bash
-npm run start
-```
-
-## Example 4
-
-```bash
-npm run start:sse
-```
-
-## Example 5
-
-```bash
-npm run dev      # STDIO
-npm run dev:sse  # SSE
-```
-
-## Example 6
+## Market data
 
 ```text
-"What's my current Binance account balance?"
+"What is the BTCUSDT price?"                          -> BinanceTickerPrice {"symbol": "BTCUSDT"}
+"Show me the order book for BTCUSDT with 20 levels"   -> BinanceDepth {"symbol": "BTCUSDT", "limit": 20}
+"Get 1-hour candles for BTCUSDT, last 24"             -> BinanceKlines {"symbol": "BTCUSDT", "interval": "1h", "limit": 24}
 ```
 
-## Example 7
+## Account
 
 ```text
-"Buy 0.01 BTC at market price"
+"What is my current Binance account balance?"         -> BinanceGetAccount
+"Show my recent BTCUSDT trades"                       -> BinanceMyTrades {"symbol": "BTCUSDT"}
+"Show my open orders"                                 -> BinanceGetOpenOrders
 ```
 
-## Example 8
+## Orders (these act on your real account)
 
 ```text
-"Show me the order book for BTCUSDT with 20 levels"
+"Buy 0.01 BTC at market price"                        -> BinanceNewOrder {"symbol": "BTCUSDT", "side": "BUY", "type": "MARKET", "quantity": 0.01}
+"Cancel all my open BTCUSDT orders"                   -> BinanceDeleteOpenOrders {"symbol": "BTCUSDT"}
+"Sell 0.5 BTC over 2 hours with a TWAP algo order"    -> BinanceSpotTimeWeightedAveragePriceNewOrder
 ```
 
+## Earn and wallet
 
-Every snippet above is taken from the [repository documentation](https://github.com/nirholas/Binance-MCP#readme).
+```text
+"Which Simple Earn flexible products are available?"  -> BinanceSimpleEarnFlexibleProductList
+"Get my BTC deposit address"                          -> BinanceWalletDepositAddress {"coin": "BTC"}
+"Convert my dust to BNB"                              -> BinanceWalletDustTransfer
+```
+
+Check parameters in the [tools reference](./TOOLS_REFERENCE.md) before relying on an example, and approve every order or transfer yourself. See the [security guide](./SECURITY.md).

@@ -12,7 +12,8 @@
     "build": "tsc",
     "init": "tsx src/init.ts",
     "test": "npx @modelcontextprotocol/inspector tsx src/index.ts",
-    "test:unit": "tsx --test test/*.test.ts"
+    "test:unit": "tsx --test test/*.test.ts",
+    "docs:tools": "tsx scripts/generate-tools-reference.ts"
   },
   "bin": {
     "binance-mcp": "./build/index.js"

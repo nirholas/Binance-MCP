@@ -1,79 +1,55 @@
 # Using Binance MCP with OpenRouter
 
-Binance MCP is a Model Context Protocol server that provides AI agents with access to Binance exchange data and trading capabilities.
-
-## What is OpenRouter?
-
-[OpenRouter](https://openrouter.ai) provides unified access to 200+ AI models. Since Binance MCP is an MCP server, it works with any OpenRouter-powered AI client.
+[OpenRouter](https://openrouter.ai) routes requests to many AI models. Binance MCP Server is a Model Context Protocol server, so it works with any OpenRouter-backed client that can load MCP servers over stdio. OpenRouter itself does not run MCP servers: the client you pick does.
 
 ## Setup
 
-### 1. Get Your OpenRouter API Key
-
-1. Sign up at [openrouter.ai](https://openrouter.ai)
-2. Generate an API key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys)
-
-### 2. Configure Your AI Client
-
-Set OpenRouter as your model provider:
-
-```json
-{
-  "modelProvider": {
-    "type": "openrouter",
-    "apiKey": "sk-or-v1-your-key-here",
-    "model": "anthropic/claude-sonnet-4"
-  }
-}
-```
-
-### 3. Add Binance MCP Server
+1. Create an OpenRouter API key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and set it as the model provider in your client, following that client's documentation.
+2. Add the Binance server to the client's MCP configuration:
 
 ```json
 {
   "mcpServers": {
     "binance": {
       "command": "npx",
-      "args": ["-y", "@nirholas/binance-mcp"],
+      "args": ["-y", "@nirholas/binance-mcp-server"],
       "env": {
         "BINANCE_API_KEY": "your-binance-api-key",
-        "BINANCE_SECRET_KEY": "your-binance-secret"
+        "BINANCE_API_SECRET": "your-binance-api-secret"
       }
     }
   }
 }
 ```
 
-### 4. Start Using
+3. Ask the model something: "What is the BTCUSDT price?", "Show my Binance spot balances" or "Show the BTCUSDT order book with 20 levels".
 
-Ask your AI:
-- "What's the current BTC/USDT price on Binance?"
-- "Show my Binance spot balances"
-- "Get the 24h trading volume for ETH"
-- "Place a limit order for 0.1 BTC at $60,000"
+## Tools
 
-## Available Tools
+The server registers 195 tools. A few the model will reach for first:
 
 | Tool | Description |
 |------|-------------|
-| `get_price` | Get current price for a trading pair |
-| `get_orderbook` | Get order book depth |
-| `get_24h_stats` | 24-hour trading statistics |
-| `get_balances` | Account balances |
-| `place_order` | Place spot orders |
-| `get_open_orders` | List open orders |
-| `cancel_order` | Cancel an order |
+| `BinanceTickerPrice` | Latest price for a symbol |
+| `BinanceDepth` | Order book depth |
+| `BinanceKlines` | Candlesticks |
+| `BinanceGetAccount` | Account balances |
+| `BinanceGetOpenOrders` | Open orders |
+| `BinanceNewOrder` | Place a spot order |
+| `BinanceDeleteOrder` | Cancel an order |
 
-## Getting Binance API Keys
+See the [tools reference](./TOOLS_REFERENCE.md) for all of them.
 
-1. Log in to [Binance](https://binance.com)
-2. Go to API Management
-3. Create a new API key
-4. Enable required permissions (read, trade if needed)
-5. Add IP restrictions for security
+## Getting Binance API keys
+
+1. Log in to [Binance](https://www.binance.com).
+2. Open API Management and create a key.
+3. Enable only the permissions you need, and restrict the key to your IP address.
+
+Read the [security guide](./SECURITY.md) before enabling trading or withdrawals.
 
 ## Resources
 
-- [GitHub](https://github.com/nirholas/binance-mcp)
-- [Binance API Docs](https://binance-docs.github.io/apidocs/)
-- [OpenRouter Docs](https://openrouter.ai/docs)
+- [GitHub repository](https://github.com/nirholas/Binance-MCP)
+- [Binance API documentation](https://developers.binance.com/docs/)
+- [OpenRouter documentation](https://openrouter.ai/docs)
