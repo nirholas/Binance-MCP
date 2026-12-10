@@ -1,11 +1,14 @@
 <div align="center">   
   
 # 🔶 Binance MCP Server 
-[![Node.js](https://img.shields.io/badge/Node.js-≥18.0.0-green)](https://nodejs.org/)
+[![npm](https://img.shields.io/npm/v/@nirholas/binance-mcp-server)](https://www.npmjs.com/package/@nirholas/binance-mcp-server)
+[![Node.js](https://img.shields.io/badge/Node.js-22.20%2B%20%7C%2024.5%2B-green)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue)](https://www.typescriptlang.org/)
 [![MCP](https://img.shields.io/badge/MCP-1.11.0-purple)](https://modelcontextprotocol.io/)
 
-**The most comprehensive Model Context Protocol server for Binance — 478+ tools covering the entire Binance.com API**
+**Binance MCP Server is an unofficial, open-source Model Context Protocol server that gives Claude, Cursor, ChatGPT and other AI agents 195 tools for the Binance.com API: spot trading, market data, wallet, staking, Simple Earn, sub-accounts, portfolio margin, mining, NFT, Pay and more.**
+
+`npx -y @nirholas/binance-mcp-server`
 
 [Quick Start](#-quick-start) •
 [Features](#-features) •
@@ -23,7 +26,7 @@ Binance MCP Server enables AI assistants like **Claude**, **ChatGPT**, and other
 
 ### Why Binance MCP?
 
-- **Complete Coverage** — 478+ tools spanning every Binance API endpoint
+- **Broad Coverage**: 195 tools across 18 Binance API modules
 - **🔐 Secure by Design** — API credentials never leave your machine
 - **⚡ Production Ready** — Built with official Binance SDKs and TypeScript
 - **🔌 Universal Compatibility** — Works with Claude Desktop, Cursor, ChatGPT, and any MCP client
@@ -39,9 +42,6 @@ Binance MCP Server enables AI assistants like **Claude**, **ChatGPT**, and other
 
 ### Trading & Markets
 - **Spot Trading** — Orders, market data, account info
-- **Margin Trading** — Cross & isolated margin
-- **Futures (USD-M & COIN-M)** — Perpetual contracts
-- **Options** — European-style options
 - **Portfolio Margin** — Unified margin accounts
 - **Algo Trading** — TWAP, VP algorithms
 
@@ -51,9 +51,7 @@ Binance MCP Server enables AI assistants like **Claude**, **ChatGPT**, and other
 ### Earn & Invest
 - **Simple Earn** — Flexible & locked products
 - **Staking** — ETH & SOL staking
-- **Auto-Invest** — DCA & recurring buys
 - **Dual Investment** — Structured products
-- **Crypto Loans** — Flexible rate loans
 - **VIP Loans** — Institutional lending
 
 </td>
@@ -89,11 +87,19 @@ Binance MCP Server enables AI assistants like **Claude**, **ChatGPT**, and other
 
 ### Prerequisites
 
-- Node.js ≥ 18.0.0
+- Node.js 22.20+ or 24.5+ (the `engines` range in package.json)
 - Binance account with API credentials
 - An MCP-compatible client (Claude Desktop, Cursor, etc.)
 
 ### Installation
+
+Run it straight from npm (no clone needed):
+
+```bash
+BINANCE_API_KEY=... BINANCE_API_SECRET=... npx -y @nirholas/binance-mcp-server
+```
+
+Or build from source:
 
 ```bash
 # Clone the repository
@@ -170,8 +176,8 @@ Add to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "binance": {
-      "command": "node",
-      "args": ["/absolute/path/to/Binance-MCP/build/index.js"],
+      "command": "npx",
+      "args": ["-y", "@nirholas/binance-mcp-server"],
       "env": {
         "BINANCE_API_KEY": "your_api_key",
         "BINANCE_API_SECRET": "your_api_secret"
@@ -188,8 +194,8 @@ Add to your Cursor MCP settings:
 ```json
 {
   "binance": {
-    "command": "node",
-    "args": ["/absolute/path/to/Binance-MCP/build/index.js"],
+    "command": "npx",
+    "args": ["-y", "@nirholas/binance-mcp-server"],
     "env": {
       "BINANCE_API_KEY": "your_api_key",
       "BINANCE_API_SECRET": "your_api_secret"
@@ -225,16 +231,16 @@ Add to your Cursor MCP settings:
 "Show me the order book for BTCUSDT with 20 levels"
 ```
 
-### Set Up Auto-Invest
+### Earn Yield
 
 ```
-"Create a daily auto-invest plan to buy $100 of ETH"
+"Which Simple Earn flexible products are available for USDT?"
 ```
 
-### Manage Futures Position
+### Run a TWAP Order
 
 ```
-"Open a 5x long position on ETHUSDT futures with $1000"
+"Sell 0.5 BTC over the next 2 hours with a TWAP algo order"
 ```
 
 ---
@@ -243,33 +249,28 @@ Add to your Cursor MCP settings:
 
 | Module | Tools | Description |
 |--------|------:|-------------|
-| Wallet | 40+ | Deposits, withdrawals, transfers, asset management |
-| Spot | 35+ | Market data, trading, order management |
-| Futures (USD-M) | 40+ | Perpetual futures, positions, leverage |
-| Futures (COIN-M) | 35+ | Coin-margined futures contracts |
-| Margin (Cross) | 26 | Cross-margin trading and borrowing |
-| Margin (Isolated) | 15 | Isolated margin pairs |
-| Options | 27 | European-style options trading |
-| Portfolio Margin | 15 | Unified margin account management |
-| Sub-Account | 22 | Sub-account creation and management |
-| Staking | 22+ | ETH, SOL, and other staking products |
-| Simple Earn | 15+ | Flexible and locked savings products |
-| Auto-Invest | 13 | DCA and recurring purchase plans |
-| Mining | 13+ | Mining pool statistics and earnings |
-| Algo Trading | 11+ | TWAP, VP, and algorithmic orders |
-| VIP Loan | 9+ | Institutional lending services |
-| Convert | 9+ | Instant asset conversion |
-| Dual Investment | 10+ | Structured yield products |
-| NFT | 10+ | NFT marketplace operations |
-| Gift Card | 8 | Gift card creation and redemption |
-| Copy Trading | 10+ | Lead trader and copy features |
-| Crypto Loans | 12+ | Flexible rate crypto loans |
-| Fiat | 5+ | Fiat deposit and withdrawal |
-| Pay | 5+ | Binance Pay transactions |
-| C2C/P2P | 5+ | Peer-to-peer trading |
-| Rebate | 5+ | Referral rebate tracking |
+| Wallet | 40 | Deposits, withdrawals, transfers, asset management |
+| Spot | 29 | Market data, trading, order management |
+| Staking | 22 | ETH, SOL and other staking products |
+| Sub-Account | 21 | Sub-account creation and management |
+| Portfolio Margin | 14 | Unified margin account management |
+| Mining | 13 | Mining pool statistics and earnings |
+| Algo Trading | 11 | TWAP and volume-participation orders |
+| Convert | 9 | Instant asset conversion |
+| VIP Loan | 9 | Institutional lending |
+| Gift Card | 7 | Gift card creation and redemption |
+| Dual Investment | 5 | Structured yield products |
+| Simple Earn | 4 | Flexible and locked savings products |
+| NFT | 4 | NFT deposits, withdrawals and transactions |
+| Copy Trading | 2 | Lead trader status and symbols |
+| Fiat | 2 | Fiat deposit and withdrawal history |
+| C2C/P2P | 1 | Peer-to-peer trade history |
+| Pay | 1 | Binance Pay transaction history |
+| Rebate | 1 | Referral rebate history |
 
-**Total: 478+ tools**
+**Total: 195 tools**, counted from the modules registered in `src/binance.ts`.
+
+Not yet available: USD-M and COIN-M futures, cross and isolated margin, options, Auto-Invest and Crypto Loans. Their tool files are in `src/tools/`, but they are not registered because the matching Binance SDK packages do not exist or no longer match the API (see the note in `src/binance.ts` and [REMOVED_TOOLS.md](./REMOVED_TOOLS.md)).
 
 ---
 
@@ -346,15 +347,43 @@ npm run test
 | Resource | Description |
 |----------|-------------|
 | [Quick Start Guide](./docs/QUICK_START.md) | Get running in 5 minutes |
-| [Tools Reference](./docs/TOOLS_REFERENCE.md) | Complete API for all 478+ tools |
+| [Tools Reference](./docs/TOOLS_REFERENCE.md) | Tool reference |
 | [Binance API Docs](https://developers.binance.com/docs/) | Official Binance documentation |
 | [MCP Specification](https://modelcontextprotocol.io/) | Model Context Protocol spec |
 
 ---
 
+## ❓ FAQ
+
+### What is Binance MCP Server?
+An open-source [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes the Binance.com REST API as 195 tools an AI assistant can call: spot orders and market data, wallet transfers, staking, Simple Earn, sub-accounts, portfolio margin, algo orders, mining, NFT, Pay and more.
+
+### Is this an official Binance product?
+No. It is an independent community project, not affiliated with or endorsed by Binance. It calls Binance's public API with your own API key.
+
+### How do I add it to Claude Desktop or Cursor?
+Add an `mcpServers` entry that runs `npx -y @nirholas/binance-mcp-server` with `BINANCE_API_KEY` and `BINANCE_API_SECRET` in `env` (see [Client Configuration](#%EF%B8%8F-client-configuration)). It is also listed on the official MCP Registry as `io.github.nirholas/binance-mcp`.
+
+### Do I need an API key?
+For anything tied to your account (balances, orders, transfers, staking) yes: signed requests fail without `BINANCE_API_SECRET`. Public market-data tools such as ticker prices and order books are sent without a key.
+
+### Does it support futures, margin or options?
+Not yet. Those tool files exist in `src/tools/`, but they are not registered, because the Binance SDK packages they were written against do not exist or no longer match the API. The [Module Coverage](#-module-coverage) table lists what is live.
+
+### Why do I get "Service unavailable from a restricted location"?
+Binance.com refuses API requests from regions its terms exclude, including the United States. The server passes Binance's reply through unchanged. Binance.US accounts need a server built for the Binance.US API instead.
+
+### Is my API key safe?
+The key stays in your local environment and is only sent to Binance to sign requests. Create a key with IP restrictions and no withdrawal permission unless you need it. See [SECURITY.md](./SECURITY.md).
+
+### Can it run as a remote server?
+Yes. `npm run start:sse` serves SSE on `127.0.0.1:3002`; set `PORT`, `HOST` and `ALLOWED_ORIGINS` to expose it deliberately.
+
+---
+
 ## ⚠️ Disclaimer
 
-This software is provided for educational and informational purposes only. 
+This software is provided for educational and informational purposes only. It is an independent community project and is not affiliated with, endorsed by, or supported by Binance.
 
 - **Not Financial Advice** — This tool does not provide financial, investment, or trading advice
 - **Use at Your Own Risk** — Cryptocurrency trading involves substantial risk of loss

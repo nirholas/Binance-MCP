@@ -1,7 +1,7 @@
 {
   "name": "@nirholas/binance-mcp-server",
-  "version": "1.0.0",
-  "description": "MCP server for Binance exchange - spot trading, staking, wallet, NFT, pay, mining, and more",
+  "version": "1.0.5",
+  "description": "Unofficial Binance.com MCP server: 195 tools for AI agents covering spot trading, market data, wallet, staking, Simple Earn, sub-accounts, portfolio margin, mining, NFT and Pay",
   "type": "module",
   "main": "./build/index.js",
   "scripts": {
@@ -41,7 +41,16 @@
     "trading",
     "exchange",
     "defi",
-    "web3"
+    "web3",
+    "mcp-server",
+    "binance-api",
+    "crypto-trading",
+    "ai-agent",
+    "claude",
+    "cursor",
+    "spot-trading",
+    "staking",
+    "llm-tools"
   ],
   "dependencies": {
     "@binance/algo": "^3.1.3",
@@ -87,5 +96,9 @@
   "engines": {
     "node": "^22.20.0 || >=24.5.0"
   },
-  "mcpName": "io.github.nirholas/binance-mcp"
+  "mcpName": "io.github.nirholas/binance-mcp",
+  "homepage": "https://github.com/nirholas/Binance-MCP#readme",
+  "bugs": {
+    "url": "https://github.com/nirholas/Binance-MCP/issues"
+  }
 }
