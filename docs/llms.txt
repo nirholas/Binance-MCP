@@ -1,0 +1,23 @@
+# Binance MCP Server
+
+> Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot trading, market data, wallet, staking, Simple Earn, sub-accounts, portfolio margin, mining, NFT, Pay and more. TypeScript, Node.js 22.20+ or 24.5+, stdio and SSE transports. npm package: @nirholas/binance-mcp-server. Not affiliated with Binance.
+
+Run it with `npx -y @nirholas/binance-mcp-server` and set `BINANCE_API_KEY` and `BINANCE_API_SECRET` for account tools. Public market-data tools need no key. Futures, margin, options, Auto-Invest and Crypto Loans are not registered.
+
+## Docs
+
+- [Quick start](https://binance-mcp.modelcontextprotocol.name/QUICK_START.md): install, Claude Desktop, Cursor and Claude Code configuration, first prompts
+- [Tools reference](https://binance-mcp.modelcontextprotocol.name/TOOLS_REFERENCE.md): all 195 tools with parameters, generated from the source
+- [Security guide](https://binance-mcp.modelcontextprotocol.name/SECURITY.md): API key permissions and the tools that move funds
+- [Examples](https://binance-mcp.modelcontextprotocol.name/examples.md): prompts and the tools they call
+- [OpenRouter](https://binance-mcp.modelcontextprotocol.name/openrouter.md): use the server from an OpenRouter-backed client
+
+## Source
+
+- [GitHub repository](https://github.com/nirholas/Binance-MCP): source code, issues, releases
+- [npm package](https://www.npmjs.com/package/@nirholas/binance-mcp-server): published releases
+
+## Optional
+
+- [Full text of this documentation](https://binance-mcp.modelcontextprotocol.name/llms-full.txt): everything above in one file
+- [Removed tools](https://github.com/nirholas/Binance-MCP/blob/main/REMOVED_TOOLS.md): tool families that are not registered and why

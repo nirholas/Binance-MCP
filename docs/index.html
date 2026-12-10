@@ -1,12 +1,59 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Binance-MCP documentation</title>
-<meta name="description" content="MCP server for Binance exchange - spot trading, staking, wallet, NFT, pay, mining, and more">
-<meta property="og:title" content="Binance-MCP documentation">
-<meta property="og:description" content="MCP server for Binance exchange - spot trading, staking, wallet, NFT, pay, mining, and more">
+<title>Binance MCP Server: 195 Binance.com API tools for AI agents</title>
+<meta name="description" content="Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot, wallet, earn, staking and more.">
+<link rel="canonical" href="https://binance-mcp.modelcontextprotocol.name/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Binance MCP Server">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://binance-mcp.modelcontextprotocol.name/">
+<meta property="og:title" content="Binance MCP Server: 195 Binance.com API tools for AI agents">
+<meta property="og:description" content="Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot, wallet, earn, staking and more.">
+<meta property="og:image" content="https://binance-mcp.modelcontextprotocol.name/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Binance MCP Server: 195 Binance.com API tools for Claude, Cursor and other AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Binance MCP Server: 195 Binance.com API tools for AI agents">
+<meta name="twitter:description" content="Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot, wallet, earn, staking and more.">
+<meta name="twitter:image" content="https://binance-mcp.modelcontextprotocol.name/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://binance-mcp.modelcontextprotocol.name/#website",
+      "url": "https://binance-mcp.modelcontextprotocol.name/",
+      "name": "Binance MCP Server documentation",
+      "description": "Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot, wallet, earn, staking and more.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://binance-mcp.modelcontextprotocol.name/#software",
+      "name": "Binance MCP Server",
+      "alternateName": "@nirholas/binance-mcp-server",
+      "description": "Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot, wallet, earn, staking and more.",
+      "url": "https://binance-mcp.modelcontextprotocol.name/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any system that runs Node.js 22.20+ or 24.5+",
+      "softwareVersion": "1.0.5",
+      "codeRepository": "https://github.com/nirholas/Binance-MCP",
+      "installUrl": "https://www.npmjs.com/package/@nirholas/binance-mcp-server",
+      "programmingLanguage": "TypeScript",
+      "author": {
+        "@type": "Person",
+        "name": "nirholas",
+        "url": "https://github.com/nirholas"
+      },
+      "isPartOf": {
+        "@id": "https://binance-mcp.modelcontextprotocol.name/#website"
+      }
+    }
+  ]
+}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{--bg:#0b0d12;--panel:#12151d;--panel2:#161a24;--line:#242a38;--fg:#e7eaf3;
@@ -57,66 +104,112 @@ th{background:var(--panel2)}
 footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13.5px}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .badge{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+
+details{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:12px 16px;margin:0 0 10px}
+summary{cursor:pointer;font-weight:600}summary:hover{color:var(--accent)}
+details[open] summary{margin-bottom:8px}details p{margin:0;color:var(--muted)}
+a:focus-visible,summary:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{color:var(--muted);font-size:14px}
 </style></head><body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="./index.html">Binance-MCP <span>docs</span></a>
+  <a class="brand" href="./">Binance MCP <span>docs</span></a>
   <nav class="top">
-    <a href="#start">Get started</a><a href="#examples">Examples</a>
-    <a href="./getting-started.md">Guide</a>
+    <a href="#start">Get started</a><a href="#coverage">Coverage</a><a href="#faq">FAQ</a>
+    <a href="./QUICK_START.md">Guide</a>
     <a href="https://github.com/nirholas/Binance-MCP">GitHub</a>
   </nav>
 </div></header>
-<div class="wrap">
+<main class="wrap">
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / Binance-MCP</span>
-  <h1>Binance-MCP</h1>
-  <p class="lede">MCP server for Binance exchange - spot trading, staking, wallet, NFT, pay, mining, and more</p>
-  <div class="badges"><span class="badge">v1.0.0</span><span class="badge">SEE LICENSE IN LICENSE</span><span class="badge">TypeScript</span></div>
+  <h1>Binance MCP Server</h1>
+  <p class="lede">Binance MCP Server is an unofficial Model Context Protocol server that gives Claude, Cursor and other AI agents 195 tools for the Binance.com API: spot trading, market data, wallet, staking, Simple Earn, sub-accounts, portfolio margin, mining, NFT, Pay and more.</p>
+  <div class="badges"><span class="badge">v1.0.5</span><span class="badge">TypeScript</span><span class="badge">Node.js 22.20+ or 24.5+</span><span class="badge">stdio and SSE</span></div>
   <div class="cta">
     <a class="btn" href="#start">Get started</a>
     <a class="btn ghost" href="https://github.com/nirholas/Binance-MCP">View source</a>
+    <a class="btn ghost" href="https://www.npmjs.com/package/@nirholas/binance-mcp-server">npm package</a>
   </div>
-  <div class="install"><code>npm install</code><button class="copy" type="button">Copy</button></div>
+  <div class="install"><code>npx -y @nirholas/binance-mcp-server</code><button class="copy" type="button">Copy</button></div>
 </section>
-
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>Overview</h3><p>See the <a href="https://github.com/nirholas/Binance-MCP#readme">full documentation</a> for details.</p></div><div class="card"><h3>Why Binance MCP</h3><p>See the <a href="https://github.com/nirholas/Binance-MCP#readme">full documentation</a> for details.</p></div><div class="card"><h3>Features</h3><p>See the <a href="https://github.com/nirholas/Binance-MCP#readme">full documentation</a> for details.</p></div><div class="card"><h3>Trading &amp; Markets</h3><p>See the <a href="https://github.com/nirholas/Binance-MCP#readme">full documentation</a> for details.</p></div><div class="card"><h3>Earn &amp; Invest</h3><p>See the <a href="https://github.com/nirholas/Binance-MCP#readme">full documentation</a> for details.</p></div><div class="card"><h3>Wallet &amp; Transfers</h3><p>See the <a href="https://github.com/nirholas/Binance-MCP#readme">full documentation</a> for details.</p></div></div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>
-  <p class="sub">Install it, then run your first command.</p>
-  <pre><code>npm install</code></pre>
-  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run start</code></td><td><code>node build/index.js</code></td></tr><tr><td><code>npm run dev</code></td><td><code>tsx watch src/index.ts</code></td></tr><tr><td><code>npm run build</code></td><td><code>tsc</code></td></tr><tr><td><code>npm run test</code></td><td><code>npx @modelcontextprotocol/inspector tsx src/index.ts</code></td></tr></tbody></table>
-  <p><a href="./getting-started.md">Read the full getting started guide</a></p>
+  <p class="sub">Add the server to your MCP client. Public market-data tools work without a key. Account, trading and wallet tools need your own Binance API key and secret.</p>
+  <h3>Claude Desktop and Cursor</h3>
+  <p class="note">Put this in <code>claude_desktop_config.json</code> or <code>~/.cursor/mcp.json</code>.</p>
+  <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;binance&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@nirholas/binance-mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;BINANCE_API_KEY&quot;: &quot;your_api_key&quot;,
+        &quot;BINANCE_API_SECRET&quot;: &quot;your_api_secret&quot;
+      }
+    }
+  }
+}</code></pre>
+  <h3>Claude Code</h3>
+  <pre><code>claude mcp add binance \
+  -e BINANCE_API_KEY=your_api_key \
+  -e BINANCE_API_SECRET=your_api_secret \
+  -- npx -y @nirholas/binance-mcp-server</code></pre>
+  <p>Then ask: "What is the BTCUSDT price?", "Show the BTCUSDT order book with 20 levels" or "Show my account balances". <a href="./QUICK_START.md">Read the full quick start</a>.</p>
 </section>
 
-<section id="examples">
-  <h2 class="sec">Examples</h2>
-  <p class="sub">Taken directly from this repository's documentation.</p>
-  <pre><code># Clone the repository
-git clone https://github.com/nirholas/Binance-MCP.git
-cd Binance-MCP
+<section id="coverage">
+  <h2 class="sec">What it covers</h2>
+  <p class="sub">195 tools across 18 Binance API modules, counted from the modules the server registers.</p>
+  <table><thead><tr><th>Module</th><th>Tools</th><th>Covers</th></tr></thead><tbody>
+<tr><td>Wallet</td><td>40</td><td>Deposits, withdrawals, transfers, asset management</td></tr>
+<tr><td>Spot</td><td>29</td><td>Market data, trading, order management</td></tr>
+<tr><td>Staking</td><td>22</td><td>ETH, SOL and other staking products</td></tr>
+<tr><td>Sub-Account</td><td>21</td><td>Sub-account creation and management</td></tr>
+<tr><td>Portfolio Margin</td><td>14</td><td>Unified margin account management</td></tr>
+<tr><td>Mining</td><td>13</td><td>Mining pool statistics and earnings</td></tr>
+<tr><td>Algo Trading</td><td>11</td><td>TWAP and volume-participation orders</td></tr>
+<tr><td>Convert</td><td>9</td><td>Instant asset conversion</td></tr>
+<tr><td>VIP Loan</td><td>9</td><td>Institutional lending</td></tr>
+<tr><td>Gift Card</td><td>7</td><td>Gift card creation and redemption</td></tr>
+<tr><td>Dual Investment</td><td>5</td><td>Structured yield products</td></tr>
+<tr><td>Simple Earn</td><td>4</td><td>Flexible and locked savings products</td></tr>
+<tr><td>NFT</td><td>4</td><td>NFT deposits, withdrawals and transactions</td></tr>
+<tr><td>Copy Trading</td><td>2</td><td>Lead trader status and symbols</td></tr>
+<tr><td>Fiat</td><td>2</td><td>Fiat deposit and withdrawal history</td></tr>
+<tr><td>C2C/P2P</td><td>1</td><td>Peer-to-peer trade history</td></tr>
+<tr><td>Pay</td><td>1</td><td>Binance Pay transaction history</td></tr>
+<tr><td>Rebate</td><td>1</td><td>Referral rebate history</td></tr>
+  </tbody></table>
+  <p class="note">Not yet available: USD-M and COIN-M futures, cross and isolated margin, options, Auto-Invest and Crypto Loans. <a href="./TOOLS_REFERENCE.md">See every tool and its parameters</a>.</p>
+</section>
 
-# Install dependencies
-npm install
-
-# Build the project
-npm run build</code></pre><pre><code>npm run init</code></pre><pre><code>npm run start</code></pre>
-  <p><a href="./examples.md">More examples</a></p>
+<section id="faq">
+  <h2 class="sec">FAQ</h2>
+  <details><summary>What is Binance MCP Server?</summary><p>An unofficial Model Context Protocol server that exposes the Binance.com REST API as 195 tools an AI assistant can call: spot orders and market data, wallet transfers, staking, Simple Earn, sub-accounts, portfolio margin, algo orders, mining, NFT, Pay and more.</p></details>
+  <details><summary>Is this an official Binance product?</summary><p>No. It is an independent community project, not affiliated with or endorsed by Binance. It calls Binance's public API with your own API key.</p></details>
+  <details><summary>Do I need an API key?</summary><p>For anything tied to your account (balances, orders, transfers, staking) yes: signed requests fail without BINANCE_API_SECRET. Public market-data tools such as ticker prices and order books are sent without a key.</p></details>
+  <details><summary>Does it support futures, margin or options?</summary><p>Not yet. Those tool files exist in the source, but they are not registered, because the Binance SDK packages they were written against do not exist or no longer match the API.</p></details>
+  <details><summary>Why do I get &quot;Service unavailable from a restricted location&quot;?</summary><p>Binance.com refuses API requests from regions its terms exclude, including the United States. The server passes Binance's reply through unchanged.</p></details>
+  <details><summary>Is my API key safe?</summary><p>The key stays in your local environment and is only used to sign requests sent to Binance. Create a key with IP restrictions and no withdrawal permission unless you need it.</p></details>
 </section>
 
 <section id="more">
-  <h2 class="sec">Reference</h2>
+  <h2 class="sec">Documentation</h2>
   <div class="grid">
-    <a class="card" href="https://github.com/nirholas/Binance-MCP#readme"><h3>Full README</h3><p>Complete reference documentation.</p></a>
-    <a class="card" href="./getting-started.md"><h3>Getting started</h3><p>Install, configure, and run.</p></a>
-    <a class="card" href="./examples.md"><h3>Examples</h3><p>Copy-paste snippets that work.</p></a>
+    <a class="card" href="./QUICK_START.md"><h3>Quick start</h3><p>Install, configure a client, first prompts.</p></a>
+    <a class="card" href="./TOOLS_REFERENCE.md"><h3>Tools reference</h3><p>All 195 tools with parameters.</p></a>
+    <a class="card" href="./SECURITY.md"><h3>Security guide</h3><p>API key permissions and tools that move funds.</p></a>
+    <a class="card" href="./examples.md"><h3>Examples</h3><p>Prompts and the tools they call.</p></a>
+    <a class="card" href="./openrouter.md"><h3>OpenRouter</h3><p>Use the server from an OpenRouter-backed client.</p></a>
     <a class="card" href="https://github.com/nirholas/Binance-MCP/issues"><h3>Issues</h3><p>Report a bug or request a feature.</p></a>
   </div>
+  <p class="note">For AI agents: <a href="./llms.txt">llms.txt</a> and <a href="./llms-full.txt">llms-full.txt</a>.</p>
 </section>
-</div>
+</main>
 <footer class="site"><div class="wrap">
   <a href="https://github.com/nirholas/Binance-MCP">github.com/nirholas/Binance-MCP</a>
-  &middot; Documentation generated from this repository's own README and manifest.
+  &middot; Unofficial community project, not affiliated with or endorsed by Binance. Trading cryptocurrency involves substantial risk of loss.
 </div></footer>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
