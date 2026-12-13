@@ -75,7 +75,7 @@
     "@binance/wallet": "^22.2.12",
     "@modelcontextprotocol/sdk": "^1.11.0",
     "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
+    "dotenv": "^18.0.10",
     "express": "^4.18.2",
     "zod": "^4.6.7"
   },
