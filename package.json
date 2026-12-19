@@ -54,7 +54,7 @@
     "llm-tools"
   ],
   "dependencies": {
-    "@binance/algo": "^3.1.3",
+    "@binance/algo": "^4.2.8",
     "@binance/auto-invest": "^2.0.5",
     "@binance/c2c": "^4.1.3",
     "@binance/connector-typescript": "^0.3.16",
