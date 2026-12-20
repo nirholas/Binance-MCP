@@ -59,7 +59,7 @@
     "@binance/c2c": "^4.1.3",
     "@binance/connector-typescript": "^0.3.16",
     "@binance/convert": "^4.1.3",
-    "@binance/copy-trading": "^3.1.3",
+    "@binance/copy-trading": "^4.0.13",
     "@binance/crypto-loan": "^9.0.1",
     "@binance/dual-investment": "^6.0.8",
     "@binance/fiat": "^6.0.3",
