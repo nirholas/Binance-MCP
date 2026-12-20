@@ -82,7 +82,7 @@
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
-    "@types/node": "^20.0.0",
+    "@types/node": "^26.6.12",
     "chalk": "^5.3.0",
     "figlet": "^1.8.0",
     "fs-extra": "^11.2.0",
