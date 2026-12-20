@@ -62,7 +62,7 @@
     "@binance/copy-trading": "^3.1.3",
     "@binance/crypto-loan": "^9.0.1",
     "@binance/dual-investment": "^6.0.8",
-    "@binance/fiat": "^6.0.3",
+    "@binance/fiat": "^8.0.13",
     "@binance/mining": "^6.0.13",
     "@binance/nft": "^3.1.3",
     "@binance/pay": "^7.0.13",
