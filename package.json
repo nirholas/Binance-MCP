@@ -68,7 +68,7 @@
     "@binance/pay": "^7.0.13",
     "@binance/rebate": "^4.0.13",
     "@binance/simple-earn": "^16.0.13",
-    "@binance/spot": "^26.0.2",
+    "@binance/spot": "^35.0.3",
     "@binance/staking": "^9.0.13",
     "@binance/sub-account": "^10.1.3",
     "@binance/vip-loan": "^10.0.14",
